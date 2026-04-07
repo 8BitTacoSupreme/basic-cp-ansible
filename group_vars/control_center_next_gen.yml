@@ -1,0 +1,16 @@
+---
+## IMPORTANT: This filename MUST be control_center_next_gen.yml to match
+## the host group name. Ansible auto-loads group_vars by matching the host
+## group name — a file named control_center.yml would silently not load.
+
+control_center_next_gen_ldap_user: control_center
+control_center_next_gen_ldap_password: "REPLACE_ME_VAULT_ENCRYPT"  # ansible-vault encrypt_string
+
+control_center_next_gen_custom_java_args: "-Xmx4g -Xms4g"
+
+control_center_next_gen_custom_properties:
+  confluent.controlcenter.data.dir: /var/lib/confluent/control-center
+  confluent.controlcenter.internal.topics.replication: 3
+  confluent.controlcenter.command.topic.replication: 3
+  confluent.monitoring.interceptor.topic.replication: 3
+  confluent.controlcenter.internal.topics.partitions: 6

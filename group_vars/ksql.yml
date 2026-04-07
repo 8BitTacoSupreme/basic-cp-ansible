@@ -1,0 +1,14 @@
+---
+ksql_ldap_user: ksql
+ksql_ldap_password: "REPLACE_ME_VAULT_ENCRYPT"  # ansible-vault encrypt_string
+
+ksql_custom_java_args: "-Xmx4g -Xms4g"
+
+ksql_custom_properties:
+  ksql.service.id: ksql-cluster
+  ksql.streams.num.stream.threads: 4
+  ksql.internal.topic.replicas: 3
+  ksql.logging.processing.topic.replication.factor: 3
+  ksql.logging.processing.topic.name: ksql-processing-log
+  ksql.logging.processing.stream.auto.create: true
+  ksql.streams.replication.factor: 3

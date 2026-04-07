@@ -1,0 +1,75 @@
+---
+## Confluent Platform Version
+confluent_package_version: "8.1.0"
+
+## ============================================================
+## Layer 1: mTLS — Transport encryption + certificate identity
+## ============================================================
+ssl_enabled: true
+ssl_mutual_auth_enabled: true
+
+ssl_custom_certs: true
+ssl_ca_cert_filepath: "/home/kafka_admin/certs/ca.crt"
+ssl_signed_cert_filepath: "/home/kafka_admin/certs/{{inventory_hostname}}.crt"
+ssl_key_filepath: "/home/kafka_admin/certs/{{inventory_hostname}}.key"
+
+## ============================================================
+## Layer 2: Kerberos (SASL/GSSAPI) — Principal-based auth
+## ============================================================
+sasl_protocol: kerberos
+kafka_controller_sasl_protocol: kerberos
+
+kerberos_configure: true
+kerberos:
+  realm: EXAMPLE.COM
+  kdc_hostname: kdc.example.com
+  admin_hostname: kdc.example.com
+
+## Controller keytabs and principals
+kafka_controller_kerberos_keytab_path: "/home/kafka_admin/keytabs/controller_{{inventory_hostname}}.keytab"
+kafka_controller_kerberos_principal: "kafka/{{inventory_hostname}}@{{kerberos.realm}}"
+
+## Broker keytabs and principals
+kafka_broker_kerberos_keytab_path: "/home/kafka_admin/keytabs/broker_{{inventory_hostname}}.keytab"
+kafka_broker_kerberos_principal: "kafka/{{inventory_hostname}}@{{kerberos.realm}}"
+
+## Schema Registry
+schema_registry_kerberos_keytab_path: "/home/kafka_admin/keytabs/schemaregistry_{{inventory_hostname}}.keytab"
+schema_registry_kerberos_principal: "schemaregistry/{{inventory_hostname}}@{{kerberos.realm}}"
+
+## Kafka Connect
+kafka_connect_kerberos_keytab_path: "/home/kafka_admin/keytabs/connect_{{inventory_hostname}}.keytab"
+kafka_connect_kerberos_principal: "connect/{{inventory_hostname}}@{{kerberos.realm}}"
+
+## ksqlDB
+ksql_kerberos_keytab_path: "/home/kafka_admin/keytabs/ksql_{{inventory_hostname}}.keytab"
+ksql_kerberos_principal: "ksql/{{inventory_hostname}}@{{kerberos.realm}}"
+
+## REST Proxy
+kafka_rest_kerberos_keytab_path: "/home/kafka_admin/keytabs/rest_{{inventory_hostname}}.keytab"
+kafka_rest_kerberos_principal: "rest/{{inventory_hostname}}@{{kerberos.realm}}"
+
+## Control Center Next-Gen
+control_center_next_gen_kerberos_keytab_path: "/home/kafka_admin/keytabs/controlcenter_{{inventory_hostname}}.keytab"
+control_center_next_gen_kerberos_principal: "controlcenter/{{inventory_hostname}}@{{kerberos.realm}}"
+
+## ============================================================
+## Layers 3-4: RBAC (+ auto-configured OAuth internal listener)
+## ============================================================
+## Setting rbac_enabled: true triggers cp-ansible to auto-configure
+## an internal OAUTHBEARER listener. Components authenticate to MDS
+## with LDAP credentials, receive JWT tokens, and use those tokens
+## on the internal listener. No manual OAuth config needed.
+rbac_enabled: true
+
+## MDS super user — used by cp-ansible during deployment
+mds_super_user: mds
+mds_super_user_password: "REPLACE_ME_VAULT_ENCRYPT"  # ansible-vault encrypt_string
+
+## Principal mapping: extract CN from mTLS certificate subject
+kafka_broker_principal_mapping_rules: "RULE:^CN=([a-zA-Z0-9._-]+),.*$/$1/,DEFAULT"
+
+## Impersonation — allows MDS to impersonate on behalf of components
+rbac_component_additional_system_admins:
+  - User:kafka
+  - User:mds

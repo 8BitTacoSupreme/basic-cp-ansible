@@ -1,0 +1,11 @@
+---
+kafka_controller:
+  jmxexporter_enabled: true
+
+kafka_controller_custom_java_args: "-Xmx2g -Xms2g"
+
+kafka_controller_custom_properties:
+  ## Controller quorum tuning
+  controller.quorum.election.timeout.ms: 5000
+  controller.quorum.fetch.timeout.ms: 10000
+  controller.quorum.election.backoff.max.ms: 5000

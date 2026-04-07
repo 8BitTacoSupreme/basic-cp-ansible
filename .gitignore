@@ -1,0 +1,36 @@
+# TLS certificates and keystores
+certs/*.pem
+certs/*.crt
+certs/*.key
+certs/*.jks
+certs/*.p12
+*.jks
+*.p12
+
+# Kerberos keytabs
+keytabs/*.keytab
+*.keytab
+
+# Ansible vault password files
+.vault_pass
+.vault_password
+vault_password_file
+
+# Ansible retry files
+*.retry
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db

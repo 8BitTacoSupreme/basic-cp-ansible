@@ -1,0 +1,18 @@
+---
+kafka_connect_ldap_user: connect_worker
+kafka_connect_ldap_password: "REPLACE_ME_VAULT_ENCRYPT"  # ansible-vault encrypt_string
+
+kafka_connect_custom_java_args: "-Xmx4g -Xms4g"
+
+kafka_connect_custom_properties:
+  group.id: connect-cluster
+  config.storage.topic: connect-configs
+  config.storage.replication.factor: 3
+  offset.storage.topic: connect-offsets
+  offset.storage.replication.factor: 3
+  offset.storage.partitions: 25
+  status.storage.topic: connect-status
+  status.storage.replication.factor: 3
+  status.storage.partitions: 5
+  plugin.path: /usr/share/java,/usr/share/confluent-hub-components
+  connector.client.config.override.policy: All

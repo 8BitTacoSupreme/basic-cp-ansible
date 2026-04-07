@@ -1,0 +1,8 @@
+---
+kafka_rest_ldap_user: rest_proxy
+kafka_rest_ldap_password: "REPLACE_ME_VAULT_ENCRYPT"  # ansible-vault encrypt_string
+
+kafka_rest_custom_java_args: "-Xmx1g -Xms1g"
+
+kafka_rest_custom_properties:
+  consumer.instance.timeout.ms: 300000

@@ -1,0 +1,42 @@
+---
+kafka_broker:
+  jmxexporter_enabled: true
+
+kafka_broker_custom_java_args: "-Xmx6g -Xms6g"
+
+kafka_broker_custom_properties:
+  ## ============================================================
+  ## LDAP connection for MDS (Metadata Service)
+  ## ============================================================
+  ldap.java.naming.factory.initial: com.sun.jndi.ldap.LdapCtxFactory
+  ldap.java.naming.provider.url: "ldaps://ldap.example.com:636"
+  ldap.java.naming.security.authentication: simple
+  ldap.java.naming.security.principal: "cn=mds_bind,ou=serviceaccounts,dc=example,dc=com"
+  ldap.java.naming.security.credentials: "REPLACE_ME_VAULT_ENCRYPT"  # ansible-vault encrypt_string
+  ldap.ssl.truststore.location: /var/ssl/private/ldap-truststore.jks
+  ldap.ssl.truststore.password: "REPLACE_ME_VAULT_ENCRYPT"  # ansible-vault encrypt_string
+
+  ## User search
+  ldap.user.search.base: "ou=users,dc=example,dc=com"
+  ldap.user.name.attribute: uid
+  ldap.user.object.class: inetOrgPerson
+  ldap.user.search.scope: 2
+
+  ## Group search
+  ldap.group.search.base: "ou=groups,dc=example,dc=com"
+  ldap.group.name.attribute: cn
+  ldap.group.object.class: groupOfNames
+  ldap.group.member.attribute: member
+  ldap.group.member.attribute.pattern: "cn=(.*),ou=users,dc=example,dc=com"
+  ldap.group.search.scope: 2
+
+  ## ============================================================
+  ## Broker hardening — FSI production defaults
+  ## ============================================================
+  default.replication.factor: 3
+  min.insync.replicas: 2
+  auto.create.topics.enable: false
+  unclean.leader.election.enable: false
+  log.retention.hours: 168
+  num.partitions: 6
+  message.max.bytes: 10485760

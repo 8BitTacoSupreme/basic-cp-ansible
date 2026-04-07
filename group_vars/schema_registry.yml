@@ -1,0 +1,10 @@
+---
+schema_registry_ldap_user: schema_registry
+schema_registry_ldap_password: "REPLACE_ME_VAULT_ENCRYPT"  # ansible-vault encrypt_string
+
+schema_registry_custom_java_args: "-Xmx1g -Xms1g"
+
+schema_registry_custom_properties:
+  schema.compatibility.level: BACKWARD
+  kafkastore.group.id: schema-registry
+  kafkastore.topic.replication.factor: 3
